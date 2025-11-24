@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calculadora de Juros</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+        .calculadora {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        label {
+            margin-top: 10px;
+            display: block;
+            font-weight: bold;
+            color: #34495e;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            background-color: #2980b9;
+            color: white;
+            padding: 12px;
+            border: none;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #1c5980;
+        }
+        #resultado {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #27ae60;
+        }
+        #erro {
+            margin-top: 15px;
+            text-align: center;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculadora">
+    <h2>Calculadora de Juros</h2>
+    <form id="formJuros" onsubmit="calcularJuros(event)">
+        <label for="principal">Valor Principal (R$):</label>
+        <input type="number" id="principal" step="0.01" min="0" placeholder="Ex: 1000" required />
+        
+        <label for="taxa">Taxa de Juros (% ao mês):</label>
+        <input type="number" id="taxa" step="0.01" min="0" placeholder="Ex: 1.5" required />
+        
+        <label for="tempo">Tempo (meses):</label>
+        <input type="number" id="tempo" min="1" placeholder="Ex: 12" required />
+        
+        <label for="tipo">Tipo de Juros:</label>
+        <select id="tipo" required>
+            <option value="simples">Simples</option>
+            <option value="compostos">Compostos</option>
+        </select>
+        
+        <button type="submit">Calcular</button>
+    </form>
+    
+    <div id="erro"></div>
+    <div id="resultado"></div>
+</div>
+
+<script>
+    function calcularJuros(event) {
+        event.preventDefault();
+        const erroDiv = document.getElementById('erro');
+        const resDiv = document.getElementById('resultado');
+        erroDiv.textContent = '';
+        resDiv.textContent = '';
+
+        // Obter valores do formulário
+        const principal = parseFloat(document.getElementById('principal').value);
+        const taxa = parseFloat(document.getElementById('taxa').value) / 100;
+        const tempo = parseInt(document.getElementById('tempo').value);
+        const tipo = document.getElementById('tipo').value;
+
+        // Validação básica
+        if (isNaN(principal) || principal <= 0 ||
+            isNaN(taxa) || taxa < 0 ||
+            isNaN(tempo) || tempo <= 0) {
+            erroDiv.textContent = 'Por favor, preencha todos os campos com valores válidos.';
+            return;
+        }
+
+        let montante;
+        if (tipo === 'simples') {
+            // Juros simples: M = P * (1 + i * t)
+            montante = principal * (1 + taxa * tempo);
+        } else {
+            // Juros compostos: M = P * (1 + i)^t
+            montante = principal * Math.pow(1 + taxa, tempo);
+        }
+
+        montante = montante.toFixed(2);
+        resDiv.textContent = `Montante final: R$ ${montante}`;
+    }
+</script>
+
+</body>
+</html>

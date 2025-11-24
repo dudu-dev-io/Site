@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+ <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Planejamento Financeiro</title>
+</head>
+<body style="background-color: rgb(77, 208, 218);">
+<h1>Planejamento Financeiro Completo</h1>
+ <img src="plane2.jpg" alt="imagem">
+
+<h2>Tipos de Investimentos</h2>
+<div class="investment-type" onclick="showTip('rendaFixa')">
+  <div class="icon">💰</div>
+  <div>Renda Fixa</div>
+</div>
+<div class="investment-type" onclick="showTip('rendaVariavel')">
+  <div class="icon">📈</div>
+  <div>Renda Variável</div>
+</div>
+<div class="investment-type" onclick="showTip('diversificacao')">
+  <div class="icon">🔄</div>
+  <div>Diversificação</div>
+</div>
+<div class="investment-type" onclick="showTip('fundos')">
+  <div class="icon">🏦</div>
+  <div>Fundos</div>
+</div>
+<div id="tip">Clique em um ícone para ver uma dica rápida sobre o investimento.</div>
+
+<h2>Calculadora de Retorno</h2>
+<div id="calculator">
+  <label for="valor">Valor Investido (R$):</label>
+  <input type="number" id="valor" />
+  <label for="taxa">Taxa de Juros Anual (%):</label>
+  <input type="number" id="taxa" step="0.01"/>
+  <label for="anos">Período (anos):</label>
+  <input type="number" id="anos" />
+  <button onclick="calcularRetorno()">Calcular</button>
+  <div id="result"></div>
+</div>
+      </section>
+        <h1>Planejamento Financeiro</h1>
+
+<section>
+  <h2>Como e Onde Investir?</h2>
+  <p><strong>Renda Fixa:</strong> Investimentos como CDBs, Tesouro Direto e LCIs oferecem segurança e previsibilidade. Ideal para perfis conservadores.</p>
+  <p><strong>Renda Variável:</strong> Ações, fundos imobiliários e ETFs têm potencial de maior retorno, porém com maior risco. É indicado para quem aceita oscilações no curto prazo.</p>
+  <p><strong>Diversificação:</strong> É essencial diversificar os investimentos entre diferentes ativos para reduzir riscos e maximizar retornos.</p>
+  <p><strong>Fundos de Investimento:</strong> Permitem acesso a carteiras geridas profissionalmente, facilitando a alocação em vários setores.</p>
+  <p><strong>Educação Financeira:</strong> Sempre informe-se em fontes confiáveis como plataformas de educação financeira e sites especializados para tomar decisões embasadas.</p>
+</section>
+<style>
+  body { font-family: Arial, sans-serif; background: #c6c6cc; margin: 20px; }
+  h2 { color: #2c3e50; }
+  .investment-type { cursor: pointer; display: inline-block; margin: 10px; text-align: center; }
+  .icon { font-size: 48px; color: #2980b9; }
+  #tip { margin-top: 20px; padding: 10px; background: #d0e7ff; border-radius: 8px; }
+  #calculator { margin-top: 30px; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 0 10px #ccc; width: 300px;}
+  label, input { display: block; margin: 10px 0; }
+  button { background: #2980b9; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; }
+  button:hover { background: #1e5a8a; }
+  #result { margin-top: 15px; font-weight: bold; }
+</style>
+<canvas id="investmentChart" width="400" height="200"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  function showTip(investment) {
+    const tips = {
+      rendaFixa: "Renda fixa é ideal para quem busca segurança e juros previsíveis, como Tesouro Direto e CDBs.",
+      rendaVariavel: "Renda variável oferece maior potencial de ganhos, porém com riscos maiores, como ações e fundos imobiliários.",
+      diversificacao: "Diversificar seus investimentos reduz riscos e ajuda a equilibrar ganhos e perdas.",
+      fundos: "Fundos de investimento são geridos por profissionais que diversificam seu dinheiro em várias aplicações."
+    };
+    document.getElementById('tip').innerText = tips[investment];
+  }
+
+  function calcularRetorno() {
+    const valor = parseFloat(document.getElementById('valor').value);
+    const taxa = parseFloat(document.getElementById('taxa').value) / 100;
+    const anos = parseInt(document.getElementById('anos').value);
+    if (isNaN(valor) || isNaN(taxa) || isNaN(anos)) {
+      document.getElementById('result').innerText = "Por favor, preencha todos os campos corretamente.";
+      return;
+    }
+    const montante = valor * Math.pow((1 + taxa), anos);
+    document.getElementById('result').innerText = "Retorno estimado após " + anos + " ano(s): R$ " + montante.toFixed(2);
+  }
+  const ctx = document.getElementById('investmentChart').getContext('2d');
+const investmentChart = new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['Renda Fixa', 'Ações', 'FIIs', 'Fundos'],
+    datasets: [{
+      label: 'Valor Investido (R$)',
+      data: [5000, 7000, 3000, 4000],
+      backgroundColor: ['#2980b9', '#27ae60', '#f39c12', '#8e44ad']
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: true },
+      tooltip: { enabled: true }
+    }
+  }
+})
+</script>
+<section>
+  <h2>Dicas Importantes no Planejamento</h2>
+  <ul>
+    <li>Registre todas as despesas e receitas para ter clareza do seu fluxo de caixa.</li>
+    <li>Defina metas financeiras SMART (específicas, mensuráveis, atingíveis, relevantes e com prazo).</li>
+    <li>Projete cenários financeiros para se preparar para imprevistos.</li>
+    <li>Utilize ferramentas financeiras para monitorar seus investimentos.</li>
+    <li>Busque assessoria quando necessário para otimizar seus resultados.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Recursos Interativos da Página</h2>
+  <ul>
+    <li>Ícones clicáveis que mostram dicas rápidas sobre cada tipo de investimento.</li>
+    <li>Calculadora de retorno simples para simular ganhos futuros.</li>
+    <li>Gráficos dinâmicos para visualizar a evolução de diferentes aplicações.</li>
+  </ul>
+</section>
+
+</body>
+</html>
